@@ -1,0 +1,77 @@
+/* ═════════════ ONCHAIN AGENT ═════════════
+   Same three-bay bench as the Studio: position | conversation | guardrails.
+   A plan card reads like a pre-flight checklist; amber marks a pending signature,
+   mint only a confirmed on-chain step, red a blocked or failed one. */
+.agent { display: grid; grid-template-columns: 290px minmax(0, 1fr) 300px; height: calc(100dvh - var(--nav-h) - 37px); min-height: 600px; border-bottom: 1px solid var(--line); }
+.agent__side { border-right: 1px solid var(--line); overflow-y: auto; padding: 22px 18px; display: grid; gap: 22px; align-content: start; }
+.agent__sidehead { display: grid; gap: 14px; }
+.agent__title { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; }
+.agent__main { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.agent__main > .notice { margin: 12px 24px 0; }
+.agent__main .studio__scroll { flex: 1 1 auto; min-height: 0; }
+.agent__main .studio__bar .btn { margin-left: 8px; }
+.agent__guard { border-left: 1px solid var(--line); overflow-y: auto; padding: 22px 18px; }
+.agent__targets dd { font-size: 12.5px; }
+.guard { list-style: none; margin: 10px 0 0; padding: 0; display: grid; font-size: 13px; color: #c9c9c9; }
+.guard li { padding: 9px 0; line-height: 1.5; border-top: 1px solid var(--line-2); }
+.guard li:first-child { border-top: 0; padding-top: 0; }
+
+.wpanel { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--s1); }
+.wpanel .connect { justify-content: flex-start; }
+
+/* plan card */
+.plan { margin-top: 16px; display: grid; gap: 16px; padding: 18px; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: var(--r-md); }
+.plan--done { border-left-color: var(--mint); }
+.plan--blocked { border-left-color: var(--danger); }
+.plan--rej { border-left-color: var(--muted); gap: 8px; }
+.plan__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.plan__sum { margin: 6px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.plan__ttl { font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); white-space: nowrap; color: var(--warn); }
+.plan__ttl.is-exp { color: var(--danger); border-color: rgba(240, 113, 107, 0.4); }
+.plan--done .plan__ttl { color: var(--mint); }
+.plan__grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.plan__grid > div { display: grid; gap: 3px; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.plan__grid > div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line-2); }
+.plan__grid dt { font-size: 11.5px; color: var(--muted); }
+.plan__grid dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; display: grid; gap: 2px; }
+.plan__raw { font-size: 10.5px; color: var(--muted); }
+.plan__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: none; }
+.pstep { padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--s1); display: grid; gap: 8px; }
+.pstep.is-cur { border-color: #4a4a4a; }
+.pstep--confirmed { border-color: rgba(85, 230, 165, 0.45); }
+.pstep--failed { border-color: rgba(240, 113, 107, 0.45); }
+.pstep__top { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+.pstep__n { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 12px; }
+.pstep--confirmed .pstep__n { background: var(--mint); color: var(--mint-ink); border-color: var(--mint); }
+.pstep--pending .pstep__n, .pstep--signing .pstep__n { border-color: var(--warn); color: var(--warn); }
+.pstep__body { display: grid; gap: 4px; min-width: 0; }
+.pstep__title { margin: 0; font-weight: 600; font-size: 14px; }
+.pstep__fn, .pstep__to { margin: 0; font-size: 11.5px; overflow-wrap: anywhere; }
+.pstep__sim { margin: 0; font-size: 12px; }
+.pstep__sim--ok { color: var(--mint); }
+.pstep__sim--failed { color: var(--danger); }
+.pstep__sim--after_previous { color: var(--muted); }
+.pstep__data summary { font-size: 11.5px; color: var(--muted); cursor: pointer; }
+.pstep__data code { display: block; margin-top: 6px; font-size: 10.5px; overflow-wrap: anywhere; color: #9a9a9a; }
+.pstep__tx { margin: 0; font-size: 12px; }
+.plan__risks ul, .plan__checks ul, .plan__problems { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: #cfcfcf; }
+.plan__checks summary { font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.plan__problems { color: var(--danger); padding: 10px 10px 10px 28px; border: 1px solid rgba(240, 113, 107, 0.35); border-radius: var(--r-sm); margin: 0; }
+.plan__act { display: grid; gap: 10px; }
+.plan__ok { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13.5px; cursor: pointer; }
+.plan__ok input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--mint); }
+.plan__donemsg { margin: 0; color: var(--mint); font-size: 14px; }
+
+@container ws (max-width: 1200px) { .agent { grid-template-columns: 250px minmax(0, 1fr) 260px; } }
+@container ws (max-width: 1000px) {
+  .agent { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+  .agent__side { border-right: 0; border-bottom: 1px solid var(--line); }
+  .agent__main { min-height: calc(100dvh - var(--nav-h) - 60px); }
+  .agent__guard { border-left: 0; border-top: 1px solid var(--line); }
+  .agent__main .composer { position: sticky; bottom: 0; z-index: 5; }
+}
+@container ws (max-width: 560px) { .plan__grid { grid-template-columns: minmax(0, 1fr); } .plan__grid > div:nth-child(even) { padding-left: 0; border-left: 0; } .plan { padding: 14px; } }
+
+.plan__kind { margin: 0; font-size: 13px; font-weight: 500; color: var(--warn); }
+.plan--done .plan__kind { color: var(--mint); }
+.plan--rej .plan__kind { color: var(--muted); }

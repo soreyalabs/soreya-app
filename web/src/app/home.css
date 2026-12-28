@@ -1,0 +1,77 @@
+/* Home: cinematic hardware editorial. Public site only. */
+
+/* ── opening film ── */
+.film { --disc: 38px; position: relative; display: grid; border-bottom: 1px solid var(--line-2); }
+.film__stage { grid-area: 1 / 1; position: sticky; top: var(--nav-h); align-self: start; height: calc(100svh - var(--nav-h)); overflow: hidden; background: var(--bg); }
+.film__stage > canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 900ms var(--ease); }
+.film--ready .film__stage > canvas { opacity: 1; }
+.film__stage .wafer { position: absolute; inset: 20% -20% -20% 10%; aspect-ratio: auto; width: auto; height: auto; }
+.film__scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, 0.72), rgba(8, 8, 8, 0) 34%), linear-gradient(72deg, rgba(8, 8, 8, 0.86) 8%, rgba(8, 8, 8, 0) 42%), linear-gradient(to top, rgba(8, 8, 8, 0.8), rgba(8, 8, 8, 0) 24%); }
+.film__flow { grid-area: 1 / 1; position: relative; z-index: 2; pointer-events: none; }
+.film__flow a, .film__flow button { pointer-events: auto; }
+.film__hero { min-height: calc(100svh - var(--nav-h) - var(--disc)); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-top: clamp(20px, 3vw, 44px); padding-bottom: clamp(22px, 3vw, 40px); }
+.film__h1 { font-size: clamp(44px, min(9.6vw, 17svh), 172px); line-height: 0.88; letter-spacing: -0.055em; text-wrap: nowrap; }
+.film__h1 .w { padding-bottom: 0.24em; margin-bottom: -0.24em; }
+/* the first headline runs on CSS alone, so it never waits for hydration */
+.js .film__h1.kin .w > span { transform: none; transition: none; animation: film-word 900ms var(--ease) both; animation-delay: calc(var(--i) * 55ms); }
+@keyframes film-word { from { transform: translateY(108%); } }
+@media (prefers-reduced-motion: reduce) { .js .film__h1.kin .w > span { animation: none; } }
+.film__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px clamp(24px, 5vw, 80px); flex-wrap: wrap; }
+.film__lede { display: grid; gap: 22px; max-width: 30rem; }
+.film__lede p { margin: 0; font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.5; color: #dedede; text-wrap: pretty; }
+.film__live { margin: 0; font-size: 14.5px; line-height: 1.5; color: #a6a6a6; max-width: 25em; text-align: right; text-wrap: balance; }
+.film__live b { color: var(--text); font-weight: 500; }
+.film__net { display: block; color: #8a8a8a; }
+.film__tip { position: absolute; left: min(var(--x), calc(100% - 220px)); transform: translate(18px, -50%); display: grid; gap: 1px; padding: 10px 14px 11px; background: #0b0b0b; border: 1px solid #3a3a3a; font-size: 13px; line-height: 1.4; color: #a9a9a9; pointer-events: none; white-space: nowrap; }
+.film__tip b { color: var(--text); font-weight: 600; font-size: 14px; }
+
+.film__what { min-height: 150svh; display: grid; align-items: end; padding-top: 50svh; padding-bottom: 12svh; }
+.film__col { max-width: min(46%, 600px); display: grid; gap: clamp(24px, 3vw, 40px); }
+.film__col .statement { font-size: clamp(30px, 3.5vw, 56px); }
+.film__text { display: grid; gap: 1.05em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: #c2c2c2; }
+.film__text p { margin: 0; max-width: 34em; text-wrap: pretty; }
+.film__text b { color: var(--text); font-weight: 600; }
+.film__key { border-top: 1px solid #2d2d2d; padding-top: 18px; display: grid; gap: 14px; font-size: 14.5px; color: #a3a3a3; }
+.film__key p { margin: 0; max-width: 38em; }
+.film__key ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.film__key button { display: grid; grid-template-columns: 58px auto 1fr; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0; text-align: left; background: none; border: 0; border-top: 1px solid #202020; cursor: pointer; color: var(--text); font-size: 15px; }
+.film__key button em { font-style: normal; color: #8d8d8d; font-size: 13.5px; text-align: right; transition: color var(--t-base); }
+.film__key button:hover em { color: var(--text); }
+.film__key i { height: 12px; background: repeating-linear-gradient(to right, #262626 0 12px, transparent 12px 15px); position: relative; width: 57px; }
+.film__key i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--n) * 15px - 3px); background: repeating-linear-gradient(to right, #a8a8a8 0 12px, transparent 12px 15px); }
+.film__key i.is-on::after { background: repeating-linear-gradient(to right, var(--mint) 0 12px, transparent 12px 15px); }
+
+@media (max-width: 860px) {
+  .film { --disc: 78px; }
+  .film__scrim { background: linear-gradient(to bottom, rgba(8, 8, 8, 0.7), rgba(8, 8, 8, 0) 26%), linear-gradient(to top, rgba(8, 8, 8, 0.94) 16%, rgba(8, 8, 8, 0) 46%); }
+  .film__h1 { font-size: clamp(38px, 12.3vw, 92px); }
+  .film__foot { gap: 18px; }
+  .film__live { text-align: left; max-width: none; font-size: 14px; }
+  .film__what { padding-top: 56svh; min-height: 0; padding-bottom: 10svh; padding-left: 0; padding-right: 0; }
+  .film__col { max-width: none; padding: 34px var(--gutter) 0; background: linear-gradient(to bottom, rgba(8, 8, 8, 0), rgba(8, 8, 8, 0.93) 70px); }
+  .film__key button { grid-template-columns: 58px 1fr; row-gap: 0; padding: 10px 0; }
+  .film__key button em { grid-column: 2; text-align: left; }
+}
+
+/* ── exploded card: solid plates that gain weight as they seat ── */
+.asm { margin-top: 0; border-top: 0; }
+.asm__t { text-wrap: pretty; }
+.asm__n { color: #a3a3a3; font-weight: 500; }
+.asm .pcb { fill: url(#asm-pcb); stroke: #8f8f8f; }
+.asm .tr path { stroke: #2c332f; }
+.asm .chip { fill: url(#asm-chip); stroke: #555; }
+.asm .choke { fill: url(#asm-metal); stroke: #3a3a3a; }
+.asm .choke-c { stroke: #2b2b2b; }
+.asm .cap { fill: #8d8d8d; }
+.asm .gold { fill: url(#asm-metal); }
+.asm .power { fill: url(#asm-chip); stroke: #6a6a6a; }
+.asm .pkg { fill: url(#asm-pkg); stroke: #8a8a8a; }
+.asm .die { fill: #0a0d0c; stroke: #3f4a45; }
+.asm .sink { fill: url(#asm-sink); stroke: #6d6d6d; }
+.asm .fin { stroke: #0b0b0b; stroke-width: 2.4; opacity: 0.75; }
+.asm .pipe { stroke: url(#asm-metal); stroke-width: 7; opacity: 1; }
+.asm .shroud { fill: url(#asm-shroud); stroke: #7b7b7b; }
+.asm .fan-ring { fill: url(#asm-fan); stroke: #585858; stroke-width: 2; }
+.asm .blade { stroke: #8b8b8b; stroke-width: 5; opacity: 0.55; }
+.asm .hub { fill: url(#asm-metal); stroke: #2c2c2c; }
+.asm .L { opacity: calc(0.34 + var(--t) * 0.66); }

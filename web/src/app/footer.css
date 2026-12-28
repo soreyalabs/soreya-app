@@ -1,0 +1,103 @@
+/* ═════════════ FOOTER ═════════════
+   Navigation over a full-bleed triple-fan GPU, closed by an oversized geometric wordmark.
+   Black #080808 with Electric Mint used only on the mark, the rule, the bracket frame and the LEDs. */
+.footer { position: relative; background: #080808; border-top: 1px solid var(--line); margin-top: 40px; overflow: hidden; isolation: isolate; }
+
+/* top: brand + four columns */
+.ftop { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(4, minmax(0, auto)); gap: 0; padding-top: clamp(48px, 6vw, 72px); padding-bottom: clamp(8px, 2vw, 20px); align-items: start; }
+.ftop__brand { display: grid; gap: 22px; align-content: start; padding-right: clamp(20px, 4vw, 64px); }
+.ftop__logo { display: inline-flex; align-items: center; gap: 12px; }
+.ftop__logo .wordmark { font-size: 21px; letter-spacing: 0.14em; }
+.ftop__brand p { margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.55; color: #c4c4c4; }
+.ftop__rule { width: 56px; height: 4px; background: var(--mint); border-radius: 1px; }
+
+.fcol { display: grid; gap: 12px; align-content: start; padding: 0 clamp(20px, 3.4vw, 56px); border-left: 1px solid #262626; min-width: 0; }
+.ftop__brand + .fcol { border-left: 0; }
+.fcol__h { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #bdbdbd; }
+.fcol a { width: fit-content; font-size: 15px; color: #e6e6e6; transition: color var(--t-fast) var(--ease); }
+.fcol a:hover { color: var(--mint); }
+.fcol--connect { padding-right: 0; }
+
+/* social icons inside a four-corner bracket frame */
+.social {
+  list-style: none; margin: 8px 0 0; padding: 12px 14px; display: flex; gap: 6px; width: fit-content;
+  --b: linear-gradient(var(--mint), var(--mint));
+  background:
+    var(--b) left top / 12px 1.5px no-repeat, var(--b) left top / 1.5px 12px no-repeat,
+    var(--b) right top / 12px 1.5px no-repeat, var(--b) right top / 1.5px 12px no-repeat,
+    var(--b) left bottom / 12px 1.5px no-repeat, var(--b) left bottom / 1.5px 12px no-repeat,
+    var(--b) right bottom / 12px 1.5px no-repeat, var(--b) right bottom / 1.5px 12px no-repeat;
+}
+.social li { display: contents; }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; color: #e6e6e6; border-radius: var(--r-sm); transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.social a:hover { color: var(--mint); background: rgba(85, 230, 165, 0.07); transform: translateY(-1px); }
+.social svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* GPU + wordmark */
+.fhero { position: relative; margin-top: clamp(8px, 2vw, 28px); }
+.fgpu { position: relative; width: 100%; max-width: 1760px; margin: 0 auto; transform: translateY(calc(max(0, 0.5 - var(--p, 0.5)) * 140px)); will-change: transform; }
+.fgpu__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1714 / 344;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+.fgpu__stage > img, .fgpu__fan, .fgpu__led, .fgpu__sheen { position: absolute; }
+.fgpu__plate { inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; }
+.fgpu__fan { left: 37.456%; top: 9.593%; width: 25.554%; height: 77.907%; }
+.fgpu__fan img { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; transform: translateY(-50%) scaleY(0.6119) rotate(0deg); animation: fgpu-spin 11s linear infinite; animation-play-state: paused; }
+.fgpu__hub { left: 46.208%; top: 32.558%; width: 7.935%; height: 25.581%; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)); }
+.fgpu__led { transform: translate(-50%, -50%); border-radius: 999px; background: radial-gradient(closest-side, rgba(85, 230, 165, 0.55), rgba(85, 230, 165, 0.18) 55%, transparent 100%); filter: blur(6px); mix-blend-mode: screen; opacity: 0.55; animation: fgpu-breathe 4.2s ease-in-out infinite; animation-play-state: paused; }
+.fgpu__sheen {
+  inset: 0;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.16) 48%, rgba(85, 230, 165, 0.12) 51%, transparent 60%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  mix-blend-mode: screen;
+  -webkit-mask-image: url(/footer/gpu.webp);
+  -webkit-mask-size: 100% 100%;
+  mask-image: url(/footer/gpu.webp);
+  mask-size: 100% 100%;
+  mask-mode: luminance;
+  animation: fgpu-sheen 9s var(--ease-io) infinite;
+  animation-play-state: paused;
+}
+.fgpu.is-live .fgpu__fan img, .fgpu.is-live .fgpu__led, .fgpu.is-live .fgpu__sheen { animation-play-state: running; }
+@keyframes fgpu-spin { to { transform: translateY(-50%) scaleY(0.6119) rotate(360deg); } }
+@keyframes fgpu-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes fgpu-sheen { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+
+.fmark { display: block; position: relative; z-index: 2; width: calc(100% - 2 * var(--gutter)); max-width: 1640px; height: auto; margin: clamp(-30px, -2.2vw, -8px) auto 0; fill: #e7e7e7; }
+
+.flegal { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-top: clamp(20px, 3vw, 40px); padding-top: 18px; padding-bottom: 28px; border-top: 1px solid #2a2a2a; font-size: 14px; color: #cfcfcf; }
+.flegal { border-top: 0; position: relative; }
+.flegal::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 1px; background: #2a2a2a; }
+.flegal__net { display: inline-flex; align-items: center; gap: 14px; }
+.flegal__slash { color: var(--mint); font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .ftop { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 40px; }
+  .ftop__brand { grid-column: 1 / -1; padding-right: 0; }
+  .ftop__brand + .fcol { border-left: 0; padding-left: 0; }
+  .fcol { padding: 0 clamp(16px, 2.6vw, 32px); }
+}
+@media (max-width: 760px) {
+  .ftop { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .fcol { padding: 0 0 0 20px; }
+  .fcol:nth-of-type(odd) { border-left: 0; padding-left: 0; }
+  .ftop__brand + .fcol { padding-left: 0; }
+  .fcol--connect { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .flegal { flex-direction: column; align-items: flex-start; }
+  /* phones: the whole card stays visible, so no scroll lift and no overlap with the wordmark */
+  .fgpu { transform: none; }
+  .fhero { margin-top: 28px; }
+  .fmark { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fgpu { transform: none; }
+  .fgpu__fan img, .fgpu__led, .fgpu__sheen { animation: none !important; }
+  .fgpu__sheen { display: none; }
+}
