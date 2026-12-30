@@ -144,13 +144,16 @@ export async function runAgent(opts: { history: StudioTurn[]; message: string; a
     if (!account) r = reject(action, "no_wallet", "No wallet is connected. Connect a wallet to prepare transactions.");
     else if (opts.chainId !== activeChain.id) r = reject(action, "wrong_chain", `The connected wallet is on chain ${opts.chainId ?? "unknown"}. Switch it to ${activeChain.name} (${activeChain.id}) first.`);
     else if (plans >= 1) r = reject(action, "one_plan", "Only one plan is prepared per answer. Ask for the next action after reviewing this one.");
-    else r = await make(account).catch(() => reject(action, "state_unavailable", "The RPC did not respond. Try again."));
+    else {
+      plans++; // taken before building, or two calls made together would both pass
+      r = await make(account).catch(() => reject(action, "state_unavailable", "The RPC did not respond. Try again."));
+      if ("rejected" in r) plans--;
+    }
     if ("rejected" in r) {
       emit({ type: "status", label, state: "error" });
       emit({ type: "rejection", rejection: r });
       return { content: `REJECTED (${r.code}): ${r.reason}`, isError: true };
     }
-    plans++;
     emit({ type: "status", label, state: "done" });
     emit({ type: "plan", plan: r });
     return { content: planForModel(r) };

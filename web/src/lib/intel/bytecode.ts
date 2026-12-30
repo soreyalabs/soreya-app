@@ -24,19 +24,22 @@ const SLOT = {
   impl: "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
   admin: "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
   beacon: "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
+  // ZeppelinOS proxies, older than EIP-1967. Circle's USDC is one.
+  oldImpl: "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+  oldAdmin: "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
 } as const;
 const slotAddr = (h?: Hex | null): Address | null => {
   if (!h || /^0x0*$/.test(h)) return null;
   return getAddress(`0x${h.slice(-40)}`);
 };
 
-export type ProxyInfo = { kind: "none" | "eip1967" | "eip1967-beacon" | "eip1167"; implementation: Address | null; admin: Address | null; beacon: Address | null };
+export type ProxyInfo = { kind: "none" | "eip1967" | "zeppelinos" | "eip1967-beacon" | "eip1167"; implementation: Address | null; admin: Address | null; beacon: Address | null };
 
 /** Reads the standard proxy slots and resolves the implementation the token actually executes. */
 export async function readProxy(c: IntelContext, a: Address, code: Hex, blockNumber?: bigint): Promise<ProxyInfo> {
   const clone = minimalProxyTarget(code);
   if (clone) return { kind: "eip1167", implementation: clone, admin: null, beacon: null };
-  const [impl, admin, beacon] = await Promise.all(
+  const [impl, admin, beacon, oldImpl, oldAdmin] = await Promise.all(
     (Object.values(SLOT) as Hex[]).map((slot) => c.client.getStorageAt({ address: a, slot, blockNumber }).catch(() => null)),
   );
   const b = slotAddr(beacon);
@@ -45,7 +48,11 @@ export async function readProxy(c: IntelContext, a: Address, code: Hex, blockNum
     return { kind: "eip1967-beacon", implementation: val<Address>(r) ?? null, admin: slotAddr(admin), beacon: b };
   }
   const i = slotAddr(impl);
-  return i ? { kind: "eip1967", implementation: i, admin: slotAddr(admin), beacon: null } : { kind: "none", implementation: null, admin: null, beacon: null };
+  if (i) return { kind: "eip1967", implementation: i, admin: slotAddr(admin), beacon: null };
+  const old = slotAddr(oldImpl);
+  if (old) return { kind: "zeppelinos", implementation: old, admin: slotAddr(oldAdmin), beacon: null };
+  if (!impl || !beacon || !oldImpl) throw new Error("a proxy slot could not be read"); // unread is not "no proxy"
+  return { kind: "none", implementation: null, admin: null, beacon: null };
 }
 const BEACON_ABI = [{ type: "function", name: "implementation", stateMutability: "view", inputs: [], outputs: [{ type: "address" }] }] as const;
 

@@ -97,7 +97,8 @@ export async function probeContract(c: IntelContext, id: Pick<TokenIdentity, "ad
 
   // Scan the code that actually executes: the implementation for proxies.
   let exec: Fact<Hex> = id.code;
-  if (has(proxy) && proxy.value.kind !== "none") {
+  if (!has(proxy)) exec = unavailable("Proxy slots unreadable"); // the code seen may only be a proxy shell
+  else if (proxy.value.kind !== "none") {
     exec = proxy.value.implementation ? await readCode(c, proxy.value.implementation, block) : unavailable("Proxy implementation could not be resolved");
   }
   const caps: Fact<Record<CapabilityId, string[]>> = has(exec) && exec.value !== "0x" ? verified(capabilitiesIn(pushedSelectors(exec.value)), "Selectors pushed by the executed bytecode") : unavailable("Executed bytecode unavailable");
@@ -125,8 +126,8 @@ function buildSignals(p: ContractProbe): Signal[] {
     const k = p.proxy.value.kind;
     s.push(
       k === "none"
-        ? { id: "proxy", label: "Proxy", word: "None", state: "clear", detail: "No EIP-1967 or EIP-1167 proxy slots are set. The deployed code is the code that runs.", source: "verified" }
-        : { id: "proxy", label: "Proxy", word: k === "eip1167" ? "Clone" : "Upgradeable", state: k === "eip1167" ? "clear" : "present", detail: k === "eip1167" ? `Minimal clone of ${p.proxy.value.implementation}. Clones cannot be upgraded.` : `${k === "eip1967-beacon" ? "Beacon proxy" : "EIP-1967 proxy"}. Logic lives at ${p.proxy.value.implementation ?? "an unresolved address"} and can be replaced by ${k === "eip1967-beacon" ? `the beacon ${p.proxy.value.beacon} owner` : p.proxy.value.admin ? `admin ${p.proxy.value.admin}` : "its upgrade authority"}.`, source: "verified" },
+        ? { id: "proxy", label: "Proxy", word: "None", state: "clear", detail: "No EIP-1967, ZeppelinOS or EIP-1167 proxy was found. The deployed code is the code that runs.", source: "verified" }
+        : { id: "proxy", label: "Proxy", word: k === "eip1167" ? "Clone" : "Upgradeable", state: k === "eip1167" ? "clear" : "present", detail: k === "eip1167" ? `Minimal clone of ${p.proxy.value.implementation}. Clones cannot be upgraded.` : `${k === "eip1967-beacon" ? "Beacon proxy" : k === "zeppelinos" ? "ZeppelinOS proxy" : "EIP-1967 proxy"}. Logic lives at ${p.proxy.value.implementation ?? "an unresolved address"} and can be replaced by ${k === "eip1967-beacon" ? `the beacon ${p.proxy.value.beacon} owner` : p.proxy.value.admin ? `admin ${p.proxy.value.admin}` : "its upgrade authority"}.`, source: "verified" },
     );
   } else s.push({ id: "proxy", label: "Proxy", state: "unknown", detail: p.proxy.reason, source: "unavailable" });
 
