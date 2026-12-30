@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { CopyCa } from "@/components/CopyCa";
 import { Split } from "@/components/Split";
 import { Sk } from "@/components/ui";
 import { Wafer } from "@/components/Wafer";
@@ -124,6 +125,7 @@ export function MarketFilm({ title, lede, children }: { title: string; lede: Rea
                   Launch App
                 </Link>
               </div>
+              <CopyCa />
             </div>
             <p className="film__live rise" style={rd(420)} role="status">
               {isError && !data ? (

@@ -31,7 +31,7 @@ This is the source of the app at [soreya.run](https://soreya.run): the pages, th
 | Scanner, Wallet, AI Studio, Arena, Agent | Live |
 | USDC credits, paid answers | Live, not in every region |
 | GPU Cloud | Live, not in every region. PyTorch, ComfyUI, AI video, Blender and Model training open |
-| $SORE token | Not launched |
+| $SORE token | Live: `0xBE8BD43cF1258C0Eb0fFB162c68c2De209434d9f` |
 
 ## How a report is built
 

@@ -19,6 +19,11 @@
 .film__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px clamp(24px, 5vw, 80px); flex-wrap: wrap; }
 .film__lede { display: grid; gap: 22px; max-width: 30rem; }
 .film__lede p { margin: 0; font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.5; color: #dedede; text-wrap: pretty; }
+.ca { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: max-content; max-width: 100%; min-height: 44px; padding: 0 14px; background: #0b0b0b; border: 1px solid #3a3a3a; color: #dedede; font-size: 13px; cursor: pointer; }
+.ca .mono { font-size: inherit; letter-spacing: 0; }
+.ca b { min-width: 4em; font-weight: 600; color: var(--mint); text-align: right; }
+@media (max-width: 480px) { .ca { min-height: 56px; } .ca .mono { width: 21ch; overflow-wrap: anywhere; text-align: left; line-height: 1.45; } }
+.ca:hover { border-color: var(--mint); }
 .film__live { margin: 0; font-size: 14.5px; line-height: 1.5; color: #a6a6a6; max-width: 25em; text-align: right; text-wrap: balance; }
 .film__live b { color: var(--text); font-weight: 500; }
 .film__net { display: block; color: #8a8a8a; }

@@ -1,7 +1,8 @@
 import { CHECKED, TEMPLATES } from "@/lib/templates";
 import { PARTS, PAY } from "@/lib/v2";
 import { AI_NOTICE } from "@/lib/models";
-import { TOKEN_ADDRESS, TOKEN_CONFIGURED, activeChain } from "@/lib/config";
+import { CopyCa } from "@/components/CopyCa";
+import { TOKEN_CONFIGURED, activeChain } from "@/lib/config";
 import { PageHeader } from "@/components/ui";
 import { DocsToc } from "@/components/DocsToc";
 
@@ -249,7 +250,7 @@ export default function DocsPage() {
               {TOKEN_CONFIGURED ? "It is live on X Layer. No SOREYA tool needs it." : "It is not deployed on X Layer, and no launch date has been set."}
             </li>
             <li>
-              <strong>Trading fee.</strong> The pool where $SORE trades will charge a fee, part of which can go to the wallet that creates the token. No launch platform has been chosen yet, so the rate and who receives it aren&apos;t set.
+              <strong>Trading fee.</strong> The pool where $SORE trades charges a fee on each trade. It is set outside SOREYA, and part of it can go to the wallet that created the token. Check the rate before you trade.
             </li>
             <li>
               <strong>Nothing for holding.</strong> $SORE pays holders nothing. There are no holder rewards, fee sharing, staking, snapshots or dividends, and no buybacks or burns to
@@ -263,7 +264,7 @@ export default function DocsPage() {
             <li>Software can have bugs despite testing. The credit ledger has had no independent audit.</li>
             <li>X Layer is a Layer 2 run by one sequencer, and withdrawals to Ethereum through its own bridge take days. An outage there stops deposits and on-chain reads here.</li>
             <li>Deposited USDC is held by SOREYA&apos;s deposit wallet, and refunds depend on the operator paying them. Deposit only what you plan to use.</li>
-            <li>$SORE is a memecoin. Its price can fall to zero, and it will depend on its launch platform&apos;s contracts, which could have bugs.</li>
+            <li>$SORE is a memecoin. Its price can fall to zero, and it depends on contracts SOREYA doesn&apos;t control, which could have bugs.</li>
             <li>Nothing here is investment advice.</li>
           </ul>
 
@@ -273,7 +274,7 @@ export default function DocsPage() {
               Network: {activeChain.name} (chain id {activeChain.id})
             </li>
             <li>
-              $SORE: <code>{TOKEN_ADDRESS || "not deployed on X Layer"}</code>
+              $SORE: {TOKEN_CONFIGURED ? <CopyCa /> : "not deployed on X Layer"}
             </li>
           </ul>
         </article>
