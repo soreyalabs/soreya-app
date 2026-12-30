@@ -106,6 +106,10 @@ const wallet = await analyzeWallet(ctx, "0xYourAddress");
 - The credit ledger has had no independent audit.
 - Report a vulnerability privately through this repository's Security tab, not in an issue.
 
+## Related repositories
+
+Parts of this code that also work on their own: [soreya-indexer](https://github.com/soreyalabs/soreya-indexer), [soreya-intelligence](https://github.com/soreyalabs/soreya-intelligence) and [soreya-compute](https://github.com/soreyalabs/soreya-compute). Guides and architecture are in [soreya-docs](https://github.com/soreyalabs/soreya-docs).
+
 ## Links
 
 [soreya.run](https://soreya.run) · [Docs](https://soreya.run/docs) · [Risks](https://soreya.run/docs#risks) · [x.com/soreyarun](https://x.com/soreyarun)
