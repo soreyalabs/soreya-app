@@ -110,6 +110,7 @@ export const TEMPLATES: Template[] = [
     minVram: 24,
     web: [COMFY, JUPYTER],
     where: "Put video model weights in ComfyUI's models folder under /workspace/runpod-slim.",
+    verified: { on: "28 Dec 2026", gpu: "RTX PRO 4000 Blackwell", cloud: "SECURE", digest: COMFYUI.digest, boot: BOOT_TESTED, checks: 27, cost: "$0.10" },
   },
   {
     ...PYTORCH,
@@ -125,6 +126,7 @@ export const TEMPLATES: Template[] = [
     minVram: 8,
     web: [JUPYTER],
     where: "Upload your file, then: blender -b scene.blend -E CYCLES -f 1 -- --cycles-device OPTIX. Progress of the install is in /workspace/.soreya-setup.",
+    verified: { on: "30 Dec 2026", gpu: "RTX 2000 Ada", cloud: "SECURE", digest: PYTORCH.digest, boot: BOOT_TESTED, setup: "5636cf40b6ff4edb6ae56b6fc1a15e9d13adf7b075105a2caad18ad65d30698e", checks: 24, cost: "$0.02" },
   },
   {
     id: "training",
