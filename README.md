@@ -8,6 +8,12 @@
   <a href="https://x.com/soreyarun"><img src="https://img.shields.io/badge/X-@soreyarun-F5F5F5?style=flat-square&labelColor=171717" alt="X: @soreyarun"></a>
 </p>
 
+**$SORE contract address on X Layer**
+
+```
+0xBE8BD43cF1258C0Eb0fFB162c68c2De209434d9f
+```
+
 This is the source of the app at [soreya.run](https://soreya.run): the pages, the API and the server that read X Layer, bill in USDC and rent GPUs. It is a snapshot for reading and running locally. Production settings, operating guides and test suites are not included.
 
 [Screens](#screens) · [How a report is built](#how-a-report-is-built) · [Code map](#code-map) · [Run it](#run-it) · [Use the readers](#use-the-readers-in-code) · [Security](#security)
